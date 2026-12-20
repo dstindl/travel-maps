@@ -1,0 +1,78 @@
+name: Kartendateien
+# Erzeugt Offline-Kartendateien (PMTiles) für die Gebiete in regions.json aus dem freien Protomaps-Weltkarten-Stand (OpenStreetMap-Daten)
+# und legt die Kartenbausteine (protomaps-leaflet, pmtiles) unter lib/ ab. Läuft, wenn sich regions.json ändert, oder von Hand.
+on:
+  push:
+    branches: [main]
+    paths: ['regions.json', '.github/workflows/maps.yml']
+  workflow_dispatch: {}
+permissions:
+  contents: write
+concurrency:
+  group: maps
+  cancel-in-progress: true
+jobs:
+  maps:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: 'stable'
+          cache: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: pmtiles-Werkzeug
+        run: |
+          go install github.com/protomaps/go-pmtiles@latest
+          echo "$(go env GOPATH)/bin" >> "$GITHUB_PATH"
+      - name: Neuesten Weltkarten-Stand finden
+        id: b
+        run: |
+          for i in 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14; do
+            D=$(date -u -d "-$i day" +%Y%m%d)
+            if go-pmtiles show "https://build.protomaps.com/$D.pmtiles" > /dev/null 2>&1; then
+              echo "src=https://build.protomaps.com/$D.pmtiles" >> "$GITHUB_OUTPUT"; echo "date=$D" >> "$GITHUB_OUTPUT"; echo "Stand $D"; exit 0
+            fi
+          done
+          echo "Kein Weltkarten-Stand gefunden"; exit 1
+      - name: Kartendateien erzeugen
+        env:
+          SRC: ${{ steps.b.outputs.src }}
+          BDATE: ${{ steps.b.outputs.date }}
+        run: |
+          rm -rf maps && mkdir -p maps
+          python3 - <<'PY'
+          import json,os,subprocess,time
+          R=json.load(open('regions.json'));src=os.environ['SRC'];out=[]
+          def ex(name,bbox,mx,mn=None):
+              fn=f'maps/{name}.pmtiles'
+              cmd=['go-pmtiles','extract',src,fn,'--bbox='+','.join(str(x) for x in bbox),f'--maxzoom={mx}']
+              if mn is not None: cmd.append(f'--minzoom={mn}')
+              print(' '.join(cmd),flush=True);subprocess.run(cmd,check=True)
+              return os.path.getsize(fn)
+          o=R['overview'];out.append({'id':'overview','bbox':o['bbox'],'minzoom':0,'maxzoom':o['maxzoom'],'size':ex('overview',o['bbox'],o['maxzoom'])})
+          for r in R['regions']:
+              out.append({'id':r['id'],'c':r.get('c'),'bbox':r['bbox'],'minzoom':R.get('minzoom',0),'maxzoom':R.get('maxzoom',14),'size':ex(r['id'],r['bbox'],R.get('maxzoom',14),R.get('minzoom'))})
+          json.dump({'v':1,'build':os.environ['BDATE'],'ts':int(time.time()*1000),'attr':'© OpenStreetMap-Mitwirkende, Protomaps','files':out},open('maps.json','w'),indent=1)
+          print('Gesamt',round(sum(x['size'] for x in out)/1048576,1),'MB')
+          PY
+      - name: Kartenbausteine
+        run: |
+          rm -rf lib && mkdir -p lib && cd "$RUNNER_TEMP"
+          npm pack protomaps-leaflet@5 pmtiles@4 > packs.txt
+          for f in $(cat packs.txt); do
+            n=$(echo "$f" | sed -E 's/-[0-9][0-9.]*\.tgz$//'); rm -rf package; tar xzf "$f"
+            mkdir -p "$GITHUB_WORKSPACE/lib/$n"; cp -r package/dist "$GITHUB_WORKSPACE/lib/$n/"; cp package/package.json package/LICENSE* "$GITHUB_WORKSPACE/lib/$n/" 2>/dev/null || true
+          done
+          ls -laR "$GITHUB_WORKSPACE/lib" | head -60
+      - name: Ablegen
+        run: |
+          touch .nojekyll
+          git config user.name "Karten-Ablauf"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A maps lib maps.json .nojekyll
+          git commit -m "Kartendateien, Stand ${{ steps.b.outputs.date }}" || echo "keine Änderung"
+          git push
