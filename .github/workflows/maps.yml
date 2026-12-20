@@ -1,6 +1,6 @@
 name: Kartendateien
 # Erzeugt Offline-Kartendateien (PMTiles) für die Gebiete in regions.json aus dem freien Protomaps-Weltkarten-Stand (OpenStreetMap-Daten)
-# und legt die Kartenbausteine (protomaps-leaflet, pmtiles) unter lib/ ab. Läuft, wenn sich regions.json ändert, oder von Hand.
+# und legt die Kartenbausteine (protomaps-leaflet, pmtiles; leaflet nur für Tests) unter lib/ ab. Läuft, wenn sich regions.json ändert, oder von Hand.
 on:
   push:
     branches: [main]
@@ -62,7 +62,7 @@ jobs:
       - name: Kartenbausteine
         run: |
           rm -rf lib && mkdir -p lib && cd "$RUNNER_TEMP"
-          npm pack protomaps-leaflet@5 pmtiles@4 > packs.txt
+          npm pack protomaps-leaflet@5 pmtiles@4 leaflet@1.9.4 > packs.txt
           for f in $(cat packs.txt); do
             n=$(echo "$f" | sed -E 's/-[0-9][0-9.]*\.tgz$//'); rm -rf package; tar xzf "$f"
             mkdir -p "$GITHUB_WORKSPACE/lib/$n"; cp -r package/dist "$GITHUB_WORKSPACE/lib/$n/"; cp package/package.json package/LICENSE* "$GITHUB_WORKSPACE/lib/$n/" 2>/dev/null || true
