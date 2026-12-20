@@ -1,7 +1,7 @@
 {
  "v": 1,
  "build": "20261220",
- "ts": 1797791551835,
+ "ts": 1797791785900,
  "attr": "\u00a9 OpenStreetMap-Mitwirkende, Protomaps",
  "files": [
   {
@@ -26,8 +26,8 @@
     21.15
    ],
    "minzoom": 10,
-   "maxzoom": 14,
-   "size": 5687258
+   "maxzoom": 15,
+   "size": 12823135
   },
   {
    "id": "r02",
@@ -39,8 +39,8 @@
     20.85
    ],
    "minzoom": 10,
-   "maxzoom": 14,
-   "size": 627385
+   "maxzoom": 15,
+   "size": 929672
   },
   {
    "id": "r03",
@@ -52,8 +52,8 @@
     20.55
    ],
    "minzoom": 10,
-   "maxzoom": 14,
-   "size": 344472
+   "maxzoom": 15,
+   "size": 547687
   },
   {
    "id": "r04",
@@ -65,8 +65,8 @@
     17.7
    ],
    "minzoom": 10,
-   "maxzoom": 14,
-   "size": 420073
+   "maxzoom": 15,
+   "size": 624539
   },
   {
    "id": "r05",
@@ -78,8 +78,8 @@
     16.55
    ],
    "minzoom": 10,
-   "maxzoom": 14,
-   "size": 1141856
+   "maxzoom": 15,
+   "size": 1993709
   },
   {
    "id": "r06",
@@ -91,8 +91,8 @@
     16.25
    ],
    "minzoom": 10,
-   "maxzoom": 14,
-   "size": 542708
+   "maxzoom": 15,
+   "size": 776313
   },
   {
    "id": "r07",
@@ -104,8 +104,8 @@
     15.95
    ],
    "minzoom": 10,
-   "maxzoom": 14,
-   "size": 854126
+   "maxzoom": 15,
+   "size": 2382232
   },
   {
    "id": "r08",
@@ -117,8 +117,8 @@
     13.45
    ],
    "minzoom": 10,
-   "maxzoom": 14,
-   "size": 877832
+   "maxzoom": 15,
+   "size": 2638720
   },
   {
    "id": "r09",
@@ -130,8 +130,8 @@
     13.85
    ],
    "minzoom": 10,
-   "maxzoom": 14,
-   "size": 7200764
+   "maxzoom": 15,
+   "size": 15076599
   },
   {
    "id": "r10",
@@ -143,8 +143,8 @@
     9.25
    ],
    "minzoom": 10,
-   "maxzoom": 14,
-   "size": 170034
+   "maxzoom": 15,
+   "size": 249117
   },
   {
    "id": "r11",
@@ -156,8 +156,8 @@
     8.35
    ],
    "minzoom": 10,
-   "maxzoom": 14,
-   "size": 324847
+   "maxzoom": 15,
+   "size": 607196
   },
   {
    "id": "r12",
@@ -169,8 +169,8 @@
     7.45
    ],
    "minzoom": 10,
-   "maxzoom": 14,
-   "size": 287859
+   "maxzoom": 15,
+   "size": 468636
   },
   {
    "id": "r13",
@@ -182,8 +182,8 @@
     7.2
    ],
    "minzoom": 10,
-   "maxzoom": 14,
-   "size": 2596886
+   "maxzoom": 15,
+   "size": 6503348
   },
   {
    "id": "r14",
@@ -195,8 +195,8 @@
     5.5
    ],
    "minzoom": 10,
-   "maxzoom": 14,
-   "size": 2374256
+   "maxzoom": 15,
+   "size": 4269359
   },
   {
    "id": "r15",
@@ -208,8 +208,8 @@
     3.2
    ],
    "minzoom": 10,
-   "maxzoom": 14,
-   "size": 6270652
+   "maxzoom": 15,
+   "size": 13848251
   },
   {
    "id": "r16",
@@ -221,8 +221,8 @@
     7.0
    ],
    "minzoom": 10,
-   "maxzoom": 14,
-   "size": 2420043
+   "maxzoom": 15,
+   "size": 6958973
   },
   {
    "id": "r17",
@@ -234,8 +234,8 @@
     6.0
    ],
    "minzoom": 10,
-   "maxzoom": 14,
-   "size": 627156
+   "maxzoom": 15,
+   "size": 1436134
   },
   {
    "id": "r18",
@@ -247,8 +247,8 @@
     6.95
    ],
    "minzoom": 10,
-   "maxzoom": 14,
-   "size": 823102
+   "maxzoom": 15,
+   "size": 2107106
   },
   {
    "id": "r19",
@@ -260,8 +260,8 @@
     8.0
    ],
    "minzoom": 10,
-   "maxzoom": 14,
-   "size": 442605
+   "maxzoom": 15,
+   "size": 1085919
   }
  ]
 }
