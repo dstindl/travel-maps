@@ -1,0 +1,30 @@
+name: Probe
+on:
+  push:
+    branches: [probe]
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/setup-go@v5
+        with:
+          go-version: 'stable'
+          cache: false
+      - run: |
+          go install github.com/protomaps/go-pmtiles@latest
+          P="$(go env GOPATH)/bin/go-pmtiles"
+          SRC=""
+          for i in 0 1 2 3 4 5 6 7 8 9 10; do D=$(date -u -d "-$i day" +%Y%m%d); if $P show "https://build.protomaps.com/$D.pmtiles" > /dev/null 2>&1; then SRC="https://build.protomaps.com/$D.pmtiles"; echo "Stand $D"; break; fi; done
+          t(){ echo "== $1 z$3 $2"; $P extract "$SRC" /tmp/x.pmtiles --bbox="$2" --maxzoom=$3 --dry-run 2>&1 | tail -3; }
+          for z in 10 11 12 13; do
+            t VN 103.5,15.3,109.5,22.0 $z
+            t KH 102.3,10.3,107.0,14.7 $z
+            t TH 97.8,5.6,101.8,14.6 $z
+            t MY 100.0,1.2,104.5,6.8 $z
+            t LK 79.5,5.8,82.0,10.0 $z
+          done
+          t ALLE 78,2,110,23 10
+          t ALLE 78,2,110,23 11
