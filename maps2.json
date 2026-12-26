@@ -1,7 +1,7 @@
 {
  "v": 2,
  "build": "20261226",
- "ts": 1798319399466,
+ "ts": 1798319696244,
  "attr": "\u00a9 OpenStreetMap-Mitwirkende, Protomaps",
  "files": [
   {
@@ -14,9 +14,9 @@
    ],
    "minzoom": 0,
    "maxzoom": 7,
+   "lv": 1,
    "b": "20261226",
-   "size": 6397137,
-   "lv": 1
+   "size": 6397137
   },
   {
    "id": "b_vn",
