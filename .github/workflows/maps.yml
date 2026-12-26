@@ -54,7 +54,7 @@ jobs:
           import json,os,subprocess,time
           R=json.load(open('regions.json'));src=os.environ['SRC'];bd=os.environ['BDATE'];frisch=os.environ.get('FRISCH')=='1';out=[]
           try:
-              M=json.load(open('maps.json'));alt={f['id']:f for f in M['files']};ab=str(M.get('build') or '')
+              M=json.load(open('maps2.json'));alt={f['id']:f for f in M['files']};ab=str(M.get('build') or '')
           except Exception: alt={};ab=''
           def datei(name,bbox,mx,mn,c=None,poly=None,lv=None):
               fn=f'maps/{name}.pmtiles';a=alt.get(name);f={'id':name,'bbox':bbox,'minzoom':mn,'maxzoom':mx}
@@ -72,14 +72,17 @@ jobs:
                   else: cmd.append('--bbox='+','.join(str(x) for x in bbox))
                   print(' '.join(cmd),flush=True);subprocess.run(cmd,check=True);f['b']=bd
               f['size']=os.path.getsize(fn);out.append(f)
-          o=R['overview'];datei('overview',o['bbox'],o['maxzoom'],0)
+          o=R['overview'];datei('b_ue',o['bbox'],o['maxzoom'],0,lv=1)
           for r in R.get('base',[]):
               P=r['poly'];bb=[min(x[0] for x in P),min(x[1] for x in P),max(x[0] for x in P),max(x[1] for x in P)];datei(r['id'],bb,r['maxzoom'],0,r.get('c'),P,1)
           for r in R['regions']: datei(r['id'],r['bbox'],R.get('maxzoom',14),R.get('minzoom',0),r.get('c'))
           da={f['id']+'.pmtiles' for f in out}
+          # maps.json samt Dateien gehört zu App-Versionen bis 0.95_03 und bleibt unverändert
+          try: da|={f['id']+'.pmtiles' for f in json.load(open('maps.json'))['files']}
+          except Exception: pass
           for x in os.listdir('maps'):
               if x not in da: os.remove('maps/'+x)
-          json.dump({'v':2,'build':bd,'ts':int(time.time()*1000),'attr':'© OpenStreetMap-Mitwirkende, Protomaps','files':out},open('maps.json','w'),indent=1)
+          json.dump({'v':2,'build':bd,'ts':int(time.time()*1000),'attr':'© OpenStreetMap-Mitwirkende, Protomaps','files':out},open('maps2.json','w'),indent=1)
           print('Gesamt',round(sum(x['size'] for x in out)/1048576,1),'MB')
           for x in out: print(x['id'],round(x['size']/1048576,1),'MB',x['b'])
           PY
@@ -98,6 +101,6 @@ jobs:
           touch .nojekyll
           git config user.name "Karten-Ablauf"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A maps lib maps.json .nojekyll
+          git add -A maps lib maps.json maps2.json .nojekyll
           git commit -m "Kartendateien, Stand ${{ steps.b.outputs.date }}" || echo "keine Änderung"
           git push
